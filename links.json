@@ -1,11 +1,6 @@
 {
   "settings": {
-    "name": "Habit Hold",
-    "follow": {
-      "tiktok": "https://www.tiktok.com/@habithold",
-      "ig": "https://www.instagram.com/habithold/",
-      "yt": "https://www.youtube.com/@habithold?sub_confirmation=1"
-    }
+    "name": "Habit Hold"
   },
   "links": [
     {
@@ -15,11 +10,21 @@
       "cat": "Focus",
       "isNew": true,
       "blurb": "Five settings that turn your phone from a trap back into a tool.",
-      "bullets": ["Grayscale in one tap", "A tools-only home screen", "People-only notifications", "iPhone and Android steps"],
-      "meta": ["8 pages", "15 min to do"],
+      "bullets": [
+        "Grayscale in one tap",
+        "A tools-only home screen",
+        "People-only notifications",
+        "iPhone and Android steps"
+      ],
+      "meta": [
+        "8 pages",
+        "15 min to do"
+      ],
       "art": "phone",
       "cta": "Reset my phone",
-      "pdf": "guides/15-minute-phone-reset.pdf"
+      "pdf": "guides/15-minute-phone-reset.pdf",
+      "pages": 8,
+      "ratio": 1.416
     },
     {
       "id": "2-minute-start-system",
@@ -28,11 +33,20 @@
       "cat": "Productivity",
       "isNew": false,
       "blurb": "Three steps to stop putting things off, by working with your brain instead of fighting it.",
-      "bullets": ["Shrink, Stage, Spark", "A 12-task shrink cheat sheet", "7-day challenge tracker"],
-      "meta": ["8 pages", "10 min read"],
+      "bullets": [
+        "Shrink, Stage, Spark",
+        "A 12-task shrink cheat sheet",
+        "7-day challenge tracker"
+      ],
+      "meta": [
+        "8 pages",
+        "10 min read"
+      ],
       "art": "steps",
       "cta": "Start the system",
-      "pdf": "guides/2-minute-start-system.pdf"
+      "pdf": "guides/2-minute-start-system.pdf",
+      "pages": 8,
+      "ratio": 1.416
     }
   ]
 }

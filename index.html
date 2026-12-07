@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Tools</title>
-<meta name="description" content="Free guides from Habit Hold. Read them right here, or follow to download the PDF.">
+<meta name="description" content="Free guides from Habit Hold. Read them right here or download the PDF, free.">
 <meta name="theme-color" content="#030503">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -110,6 +110,7 @@ footer p{margin:0;color:var(--mut)}
 .rtitle{color:var(--mut);font:500 14px "Space Grotesk",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbar .dl{margin:0 0 0 auto;width:auto;flex:none;min-height:44px;padding:0 16px;font-size:15px}
 .rpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px max(2vw,8px) 60px;background:#121612}
+.rpages img{display:block;width:min(900px,100%);height:auto;margin:0 auto 12px;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.6);-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .rpages canvas{display:block;margin:0 auto 12px;max-width:100%;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
 .rstatus{text-align:center;color:var(--mut);padding:30px 10px}
 @media(max-width:460px){.rtitle{display:none}}
@@ -119,19 +120,12 @@ footer p{margin:0;color:var(--mut)}
 .modal[hidden]{display:none}
 .box{position:relative;width:min(430px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--neon);border-radius:26px;padding:30px 22px 20px;box-shadow:0 0 60px var(--glow)}
 .box.wide{width:min(620px,100%)}
-.gbox{text-align:center}
 .box h3{font:700 26px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 .box p{margin:0 0 4px;color:var(--mut)}
 .box p b{color:var(--ink)}
-.gbox .btn{margin-top:18px}
 .box small{display:block;margin-top:10px;color:var(--mut);font-size:13px}
-.lockic{width:58px;height:58px;margin:0 auto 12px;border-radius:29px;display:grid;place-items:center;background:rgba(51,255,119,.1);border:1.5px solid var(--neon);box-shadow:0 0 24px var(--glow)}
-.lockic svg{width:26px;height:26px;stroke:var(--neon);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
 .x:hover{color:var(--neon);background:rgba(51,255,119,.08)}
-.gopts{display:grid;gap:10px;margin-top:16px}
-.gopts button{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:700 17px "Space Grotesk",sans-serif;cursor:pointer}
-.gopts button:hover{border-color:var(--neon);box-shadow:0 0 18px var(--glow)}
 .toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,20px);width:min(460px,calc(100% - 24px));padding:14px 18px;border-radius:16px;background:#0e130e;border:1px solid var(--neon);box-shadow:0 0 30px var(--glow);font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.bad{border-color:var(--red);box-shadow:0 0 30px rgba(255,107,94,.35)}
@@ -226,24 +220,6 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
   <div class="rpages" id="rpages"></div>
 </div>
 
-<div class="modal" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt" hidden>
-  <div class="box gbox">
-    <button class="x" type="button" data-close aria-label="Close">&times;</button>
-    <div class="lockic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-    <h3 id="gt">Follow to unlock the PDF</h3>
-    <div id="gpick" hidden>
-      <p>Reading here is free. To keep the PDF, follow <b class="nm"></b>. Where did you find the video?</p>
-      <div class="gopts" id="gopts"></div>
-    </div>
-    <div id="gfol" hidden>
-      <p>Reading here is free. To keep the PDF, follow <b class="nm"></b> on <b id="gplat"></b>. That's where the next free tool drops.</p>
-      <a class="btn" id="gfollow" href="#" target="_blank" rel="noopener"><span id="gflab">Follow</span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <button class="dl" type="button" id="gdone" disabled><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>I followed, download it</button>
-      <small id="gnote">Tap Follow first, then come back here.</small>
-    </div>
-  </div>
-</div>
-
 <div class="modal" id="edit" role="dialog" aria-modal="true" aria-labelledby="et" hidden>
   <div class="box wide">
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
@@ -275,13 +251,6 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
     <h3 id="stt">Settings</h3>
     <form class="f" id="sf" novalidate>
-      <fieldset><legend>Your accounts</legend>
-        <label>Name shown in the follow box<input type="text" name="name" maxlength="40"></label>
-        <label>TikTok profile link<input type="url" name="tiktok" placeholder="https://www.tiktok.com/@..."></label>
-        <label>Instagram profile link<input type="url" name="ig" placeholder="https://www.instagram.com/..."></label>
-        <label>YouTube channel link<input type="url" name="yt" placeholder="https://www.youtube.com/@..."></label>
-        <p class="hint">Leave a box empty to hide that platform. Leave all three empty to let people download without following.</p>
-      </fieldset>
       <fieldset><legend>GitHub connection (lets Publish save your page)</legend>
         <div class="row">
           <label>GitHub username<input type="text" name="owner" autocomplete="off" autocapitalize="off"></label>
@@ -310,7 +279,6 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     del: k => { try { localStorage.removeItem(k); } catch (e) {} }
   };
   const isHttps = u => /^https:\/\/[^\s]+$/i.test(u || '');
-  const PLAT = { tiktok: 'TikTok', ig: 'Instagram', yt: 'YouTube' };
   const N = '#33ff77';
   const fig = (x, y) => `<g fill="#fff"><circle cx="${x}" cy="${y}" r="10"/><path d="M${x-14} ${y+62} L${x-11} ${y+26} Q${x-10} ${y+15} ${x} ${y+15} Q${x+10} ${y+15} ${x+11} ${y+26} L${x+14} ${y+62}Z"/></g>`;
   const dot = d => `<path d="${d}" fill="none" stroke="${N}" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"/>`;
@@ -329,7 +297,7 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
   let data = { settings: { name: 'Habit Hold', follow: {} }, links: [] };
   let cat = 'All', q = '', owner = false;
   const blobs = {};          // id -> {file, url}  PDFs picked in owner mode, not yet published
-  let removedPdfs = [];      // published PDF paths to delete on publish
+  let published = null;      // copy of what is live, to work out which files to remove
   let dirty = false;
 
   // ---------- toast ----------
@@ -399,6 +367,12 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     $('rtitle').textContent = t.title;
     $('reader').classList.add('on'); document.body.classList.add('lock'); $('rback').focus();
     const box = $('rpages'), seq = ++readSeq;
+    if (!blobs[t.id] && t.pages > 0) {
+      const dir = t.pdf.replace(/\.pdf$/i, ''), H = Math.round(1000 * (t.ratio || 1.414));
+      box.innerHTML = Array.from({ length: t.pages }, (_, k) => `<img src="${esc(dir)}/${k + 1}.jpg" alt="Page ${k + 1} of ${t.pages}" width="1000" height="${H}" decoding="async"${k > 1 ? ' loading="lazy"' : ''} draggable="false">`).join('');
+      box.scrollTop = 0;
+      return;
+    }
     box.innerHTML = '<div class="rstatus" id="rst">Opening the guide...</div>';
     try {
       const lib = await loadPdfjs();
@@ -431,21 +405,19 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
       else try { history.replaceState(null, '', location.pathname + location.search + (owner ? '#admin' : '')); } catch (e) {}
     }
   };
+  $('rpages').addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
   $('rback').addEventListener('click', () => closeReader());
-  $('rdl').addEventListener('click', () => reading && askDownload(reading));
+  $('rdl').addEventListener('click', () => reading && doDownload(reading));
   addEventListener('hashchange', () => {
     const h = location.hash.slice(1);
     if (h.startsWith('read-')) openReader(h.slice(5));
     else if ($('reader').classList.contains('on')) { pushed = false; closeReader(true); }
   });
 
-  // ---------- follow to download ----------
-  const tag = location.hash.slice(1).toLowerCase();
-  let src = PLAT[tag] ? tag : mem.get('hh-src');
-  if (PLAT[tag]) { mem.set('hh-src', tag); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-  let followed = mem.get('hh-followed') === '1';
-  let pending = null, lastFocus = null, gateT = 0;
-  const follows = () => Object.keys(PLAT).filter(k => isHttps((data.settings.follow || {})[k]));
+  // ---------- download (free, no conditions) ----------
+  // old bio links may end in #tiktok, #ig or #yt: tidy them away
+  if (/^#(tiktok|ig|yt)$/i.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  let lastFocus = null;
   const inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Snapchat/i.test(navigator.userAgent);
   const doDownload = t => {
     const a = document.createElement('a');
@@ -454,34 +426,9 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     document.body.appendChild(a); a.click(); a.remove();
     toast(inApp ? "Downloading... If nothing happens, tap the menu (•••) and choose Open in browser, then press Download PDF again." : 'Downloading your PDF...');
   };
-  const showPlatform = k => {
-    $('gplat').textContent = PLAT[k];
-    $('gflab').textContent = 'Follow on ' + PLAT[k];
-    $('gfollow').href = data.settings.follow[k];
-    $('gdone').disabled = true; $('gnote').textContent = 'Tap Follow first, then come back here.';
-    $('gpick').hidden = true; $('gfol').hidden = false;
-  };
-  const askDownload = t => {
-    const fl = follows();
-    if (followed || owner || !fl.length) return doDownload(t);
-    pending = t; lastFocus = document.activeElement;
-    document.querySelectorAll('#gate .nm').forEach(n => n.textContent = data.settings.name || 'me');
-    $('gopts').innerHTML = fl.map(k => `<button type="button" data-src="${k}">${PLAT[k]}</button>`).join('');
-    $('gate').hidden = false;
-    if (src && fl.includes(src)) { showPlatform(src); $('gfollow').focus(); }
-    else if (fl.length === 1) { showPlatform(fl[0]); $('gfollow').focus(); }
-    else { $('gfol').hidden = true; $('gpick').hidden = false; $('gopts').querySelector('button').focus(); }
-  };
-  $('gopts').addEventListener('click', e => { const b = e.target.closest('[data-src]'); if (!b) return; src = b.dataset.src; mem.set('hh-src', src); showPlatform(src); $('gfollow').focus(); });
-  $('gfollow').addEventListener('click', () => {
-    $('gnote').textContent = 'Follow, then come back here.';
-    clearTimeout(gateT);
-    gateT = setTimeout(() => { $('gdone').disabled = false; $('gnote').textContent = 'Thanks for the follow!'; }, 4000);
-  });
-  $('gdone').addEventListener('click', () => { followed = true; mem.set('hh-followed', '1'); closeModal($('gate')); if (pending) doDownload(pending); });
 
   // ---------- modals ----------
-  const closeModal = m => { m.hidden = true; clearTimeout(gateT); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+  const closeModal = m => { m.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
   document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(m); }));
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -494,7 +441,7 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     const r = e.target.closest('[data-read]');
     if (r) { e.preventDefault(); pushed = true; location.hash = 'read-' + r.dataset.read; return; }
     const d = e.target.closest('[data-dl]');
-    if (d) { const t = data.links.find(x => x.id === d.dataset.dl); if (t) askDownload(t); return; }
+    if (d) { const t = data.links.find(x => x.id === d.dataset.dl); if (t) doDownload(t); return; }
     const a = e.target.closest('[data-act]');
     if (!a) return;
     const act = a.dataset.act, i = data.links.findIndex(x => x.id === a.dataset.id);
@@ -510,7 +457,6 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     else if (act === 'del' && i >= 0) {
       const t = data.links[i];
       if (!a.dataset.sure) { a.dataset.sure = '1'; a.textContent = 'Sure?'; setTimeout(() => { if (a.isConnected) { delete a.dataset.sure; a.textContent = 'Delete'; } }, 3000); return; }
-      if (t.pdf && !data.links.some((x, k) => k !== i && x.pdf === t.pdf)) removedPdfs.push(t.pdf);
       if (blobs[t.id]) { URL.revokeObjectURL(blobs[t.id].url); delete blobs[t.id]; }
       data.links.splice(i, 1);
       changed(); render(); toast(`Removed "${t.title}". Press Publish changes to make it live.`);
@@ -583,15 +529,11 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
       if (file) {
         if (blobs[t.id]) URL.revokeObjectURL(blobs[t.id].url);
         blobs[t.id] = { file, url: URL.createObjectURL(file) };
-        const path = `guides/${t.id}.pdf`;
-        if (t.pdf && t.pdf !== path && !data.links.some(x => x !== t && x.pdf === t.pdf)) removedPdfs.push(t.pdf);
-        t.pdf = path;
-        removedPdfs = removedPdfs.filter(p => p !== path);
+        t.pdf = `guides/${t.id}.pdf`;
       }
     } else {
-      if (t.pdf && !data.links.some(x => x !== t && x.pdf === t.pdf)) removedPdfs.push(t.pdf);
       if (blobs[t.id]) { URL.revokeObjectURL(blobs[t.id].url); delete blobs[t.id]; }
-      delete t.pdf; t.bullets = []; t.url = url;
+      delete t.pdf; delete t.pages; delete t.ratio; t.bullets = []; t.url = url;
     }
     if (!editing) data.links.unshift(t);
     $('edit').hidden = true;
@@ -608,20 +550,17 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
   const getGh = () => { try { return JSON.parse(mem.get('ft-gh') || 'null'); } catch (e) { return null; } };
   const openSettings = msg => {
     lastFocus = document.activeElement;
-    const s = data.settings, f = s.follow || {}, g = getGh() || guessRepo();
-    sf.name.value = s.name || ''; sf.tiktok.value = f.tiktok || ''; sf.ig.value = f.ig || ''; sf.yt.value = f.yt || '';
+    const g = getGh() || guessRepo();
     sf.owner.value = g.owner || ''; sf.repo.value = g.repo || ''; sf.token.value = g.token || '';
     $('ghst').textContent = getGh() ? 'This device is connected.' : 'Not connected yet.';
     $('serr').textContent = msg || '';
-    $('sets').hidden = false; (msg ? sf.token : sf.name).focus();
+    $('sets').hidden = false; (msg ? sf.token : sf.owner).focus();
   };
   $('oSet').addEventListener('click', () => openSettings());
   $('sdis').addEventListener('click', () => { mem.del('ft-gh'); sf.token.value = ''; $('ghst').textContent = 'Disconnected. The token was removed from this device.'; });
   sf.addEventListener('submit', async e => {
     e.preventDefault();
     const err = m => { $('serr').textContent = m; };
-    const fol = {};
-    for (const k of Object.keys(PLAT)) { const v = sf[k].value.trim(); if (v && !isHttps(v)) return err(`The ${PLAT[k]} link must start with https://`); if (v) fol[k] = v; }
     const g = { owner: sf.owner.value.trim(), repo: sf.repo.value.trim(), token: sf.token.value.trim() };
     if (g.token || g.owner || g.repo) {
       if (!g.owner || !g.repo || !g.token) return err('Fill in the GitHub username, repository name and token, or leave all three empty.');
@@ -629,10 +568,8 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
       try { await checkGh(g); } catch (x) { return err(x.message); }
       mem.set('ft-gh', JSON.stringify(g));
     }
-    const ns = { name: sf.name.value.trim() || 'me', follow: fol };
-    if (JSON.stringify(ns) !== JSON.stringify(data.settings)) { data.settings = ns; changed(); }
     err(''); $('sets').hidden = true; render();
-    toast(dirty ? 'Settings saved. Press Publish changes to make them live.' : 'Settings saved.');
+    toast('Settings saved.');
   });
 
   const gh = (g, path, opts = {}) => fetch(`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}${path}`, {
@@ -648,15 +585,27 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     const j = await r.json();
     if (j.permissions && !j.permissions.push) throw new Error('The token can read but not save. Give it Contents: Read and write.');
   };
-  const shaOf = async (g, path) => { const r = await gh(g, `/contents/${path}`); if (r.status === 404) return null; if (!r.ok) throw new Error(ghError(r)); return (await r.json()).sha; };
-  const putFile = async (g, path, b64, msg) => {
-    const sha = await shaOf(g, path);
-    const r = await gh(g, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64, ...(sha ? { sha } : {}) }) });
-    if (!r.ok) throw new Error(ghError(r));
-  };
-  const delFile = async (g, path) => { const sha = await shaOf(g, path); if (!sha) return; const r = await gh(g, `/contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message: 'Remove ' + path, sha }) }); if (!r.ok && r.status !== 404) throw new Error(ghError(r)); };
-  const fileB64 = f => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = () => rej(new Error('Could not read the PDF file.')); fr.readAsDataURL(f); });
+  const blobB64 = bl => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = () => rej(new Error('Could not read a file.')); fr.readAsDataURL(bl); });
   const textB64 = s => { const b = new TextEncoder().encode(s); let out = ''; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); };
+  const ghJson = async (g, path, opts) => { let r; try { r = await gh(g, path, opts); } catch (e) { throw new Error('Could not reach GitHub. Check your connection.'); } if (!r.ok) throw new Error(ghError(r)); return r.json(); };
+  // turns each PDF page into a picture, so visitors' phones show pages fast
+  const pagePictures = async (file, onPage) => {
+    const lib = await loadPdfjs();
+    const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const out = []; let ratio = 1.414;
+    for (let i = 1; i <= doc.numPages; i++) {
+      onPage(i, doc.numPages);
+      const page = await doc.getPage(i), v1 = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: 1000 / v1.width });
+      const c = document.createElement('canvas'); c.width = 1000; c.height = Math.round(vp.height);
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      if (i === 1) ratio = Math.round((c.height / c.width) * 1000) / 1000;
+      out.push(await blobB64(await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8))));
+    }
+    return { images: out, ratio };
+  };
+  const filesOf = list => new Set(list.flatMap(t => t.type === 'link' || !t.pdf ? [] : [t.pdf, ...Array.from({ length: t.pages || 0 }, (_, k) => `${t.pdf.replace(/\.pdf$/i, '')}/${k + 1}.jpg`)]));
 
   $('oPub').addEventListener('click', async () => {
     const g = getGh();
@@ -664,26 +613,48 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     const btn = $('oPub'), st = $('oSt');
     btn.disabled = true; btn.textContent = 'Publishing...';
     try {
+      const files = {};
       const ids = Object.keys(blobs).filter(id => data.links.some(x => x.id === id));
-      let n = 0;
       for (const id of ids) {
-        const t = data.links.find(x => x.id === id);
-        st.textContent = `Uploading PDF ${++n} of ${ids.length}: ${t.title}...`;
-        await putFile(g, t.pdf, await fileB64(blobs[id].file), 'Add guide: ' + t.title);
+        const t = data.links.find(x => x.id === id), dir = t.pdf.replace(/\.pdf$/i, '');
+        const pics = await pagePictures(blobs[id].file, (i, n) => { st.textContent = `Preparing "${t.title}": page ${i} of ${n}...`; });
+        files[t.pdf] = await blobB64(blobs[id].file);
+        pics.images.forEach((b64, k) => { files[`${dir}/${k + 1}.jpg`] = b64; });
+        t.pages = pics.images.length; t.ratio = pics.ratio;
       }
-      st.textContent = 'Saving your links...';
-      const clean = { settings: data.settings, links: data.links.map(({ ...t }) => t) };
-      await putFile(g, 'links.json', textB64(JSON.stringify(clean, null, 2) + '\n'), 'Update links');
-      for (const p of [...new Set(removedPdfs)]) { if (!data.links.some(x => x.pdf === p)) { st.textContent = 'Cleaning up old files...'; await delFile(g, p).catch(() => {}); } }
-      removedPdfs = [];
-      ids.forEach(id => delete blobs[id]);
-      dirty = false; btn.textContent = 'Published';
+      files['links.json'] = textB64(JSON.stringify({ settings: data.settings, links: data.links }, null, 2) + '\n');
+
+      st.textContent = 'Connecting to GitHub...';
+      const repo = await ghJson(g, '');
+      const branch = repo.default_branch || 'main';
+      const ref = await ghJson(g, `/git/ref/heads/${encodeURIComponent(branch)}`);
+      const head = await ghJson(g, `/git/commits/${ref.object.sha}`);
+      const tree = await ghJson(g, `/git/trees/${head.tree.sha}?recursive=1`);
+      const exists = new Set((tree.tree || []).filter(x => x.type === 'blob').map(x => x.path));
+      const keep = filesOf(data.links);
+      const gone = [...filesOf(published ? published.links : [])].filter(f => !keep.has(f) && !files[f] && exists.has(f));
+
+      const entries = [], paths = Object.keys(files);
+      for (let i = 0; i < paths.length; i++) {
+        st.textContent = `Uploading file ${i + 1} of ${paths.length}...`;
+        const bl = await ghJson(g, '/git/blobs', { method: 'POST', body: JSON.stringify({ content: files[paths[i]], encoding: 'base64' }) });
+        entries.push({ path: paths[i], mode: '100644', type: 'blob', sha: bl.sha });
+      }
+      gone.forEach(path => entries.push({ path, mode: '100644', type: 'blob', sha: null }));
+      st.textContent = 'Saving...';
+      const nt = await ghJson(g, '/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree: entries }) });
+      const nc = await ghJson(g, '/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Update Free Tools page', tree: nt.sha, parents: [head.sha] }) });
+      await ghJson(g, `/git/refs/heads/${encodeURIComponent(branch)}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
+
+      ids.forEach(id => { URL.revokeObjectURL(blobs[id].url); delete blobs[id]; });
+      published = JSON.parse(JSON.stringify(data));
+      dirty = false; btn.textContent = 'Published'; render();
       st.textContent = 'Published. Your live page updates in about 1 to 2 minutes.';
       toast('Published! Your live page updates in about 1 to 2 minutes.');
     } catch (e) {
       btn.disabled = false; btn.textContent = 'Publish changes';
-      st.textContent = e.message;
-      toast(e.message, true);
+      st.textContent = e.message || 'Something went wrong. Try again.';
+      toast(st.textContent, true);
     }
   });
 
@@ -692,6 +663,7 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     .then(r => { if (!r.ok) throw 0; return r.json(); })
     .then(j => {
       data = { settings: Object.assign({ name: 'me', follow: {} }, j.settings), links: Array.isArray(j.links) ? j.links : [] };
+      published = JSON.parse(JSON.stringify(data));
       render();
       if (/^#admin$/i.test(location.hash)) enterOwner();
       const h = location.hash.slice(1);
