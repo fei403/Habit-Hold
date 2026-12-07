@@ -5,71 +5,28 @@
   },
   "links": [
     {
-      "id": "the-never-miss-twice-plan",
+      "id": "nemotron-3-ultra-free-setup",
       "type": "guide",
-      "title": "The Never Miss Twice Plan",
-      "blurb": "Bad-day versions for 20 habits so one miss never turns into quitting.",
-      "cat": "Habits",
-      "cta": "Never miss twice",
-      "art": "steps",
+      "title": "Nemotron 3 Ultra: Free Setup",
+      "blurb": "Run NVIDIA's 550B open model as a free AI coding agent in 3 steps.",
+      "cat": "AI Tools",
+      "cta": "Set it up free",
+      "art": "code",
       "isNew": true,
       "meta": [
-        "8 pages",
-        "5 min to set up"
+        "7 pages",
+        "10 min setup"
       ],
       "bullets": [
-        "Bad-day versions for 20 habits",
-        "A 30-day tracker",
-        "If-then plans for bad days"
+        "Install OpenCode on Mac, Windows or Linux",
+        "Connect a free API key",
+        "Pick Nemotron 3 Ultra",
+        "5 prompts to try first",
+        "Fixes if something breaks"
       ],
-      "pdf": "guides/the-never-miss-twice-plan.pdf",
-      "pages": 8,
+      "pdf": "guides/nemotron-3-ultra-free-setup.pdf",
+      "pages": 7,
       "ratio": 1.415
-    },
-    {
-      "id": "15-minute-phone-reset",
-      "type": "guide",
-      "title": "The 15-Minute Phone Reset",
-      "cat": "Focus",
-      "isNew": true,
-      "blurb": "Five settings that turn your phone from a trap back into a tool.",
-      "bullets": [
-        "Grayscale in one tap",
-        "A tools-only home screen",
-        "People-only notifications",
-        "iPhone and Android steps"
-      ],
-      "meta": [
-        "8 pages",
-        "15 min to do"
-      ],
-      "art": "phone",
-      "cta": "Reset my phone",
-      "pdf": "guides/15-minute-phone-reset.pdf",
-      "pages": 8,
-      "ratio": 1.416
-    },
-    {
-      "id": "2-minute-start-system",
-      "type": "guide",
-      "title": "The 2-Minute Start System",
-      "cat": "Productivity",
-      "isNew": false,
-      "blurb": "Three steps to stop putting things off, by working with your brain instead of fighting it.",
-      "bullets": [
-        "Shrink, Stage, Spark",
-        "A 12-task shrink cheat sheet",
-        "7-day challenge tracker"
-      ],
-      "meta": [
-        "8 pages",
-        "10 min read"
-      ],
-      "art": "steps",
-      "cta": "Start the system",
-      "pdf": "guides/2-minute-start-system.pdf",
-      "pages": 8,
-      "ratio": 1.416
     }
   ]
 }
