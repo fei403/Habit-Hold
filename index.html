@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Tools</title>
+<meta name="description" content="Free guides from Habit Hold. Read them right here, or follow to download the PDF.">
+<meta name="theme-color" content="#030503">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful but sharp: a creator's shelf of free tools, black and neon green as asked
+   IDEA a lit shelf in a dark studio: the dart from the videos circles the title, each guide is a glowing card
+   PICTURE neon title with the orbiting dart, then the newest guide as a wide lit card
+   COLOUR black ground, white ink, neon green #33ff77 for every action
+   TYPE Space Grotesk titles, Inter text
+   LAYOUT one column on phones; search + filters, featured card, then a 2 to 3 column grid on computers */
+:root{color-scheme:dark;--bg:#030503;--card:#0a0d0a;--card2:#0e130e;--ink:#f2fff5;--mut:#93a396;--line:rgba(51,255,119,.16);--neon:#33ff77;--glow:rgba(51,255,119,.45);--red:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(51,255,119,.10) 1.3px,transparent 1.6px);background-size:30px 30px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);pointer-events:none}
+body::after{content:"";position:fixed;left:50%;top:-30vh;width:120vw;height:80vh;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(51,255,119,.14),transparent 60%);pointer-events:none}
+body.lock{overflow:hidden}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 48px max(18px,env(safe-area-inset-left))}
+button{font:inherit}
+
+.hero{position:relative;text-align:center;padding:40px 18px 34px;max-width:680px;margin:0 auto 26px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.frame{fill:none;stroke:var(--neon);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--glow))}
+.dart{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:7px;background:#fff;box-shadow:0 0 14px 5px var(--glow),0 0 4px 2px #fff;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;font:700 13px "Space Grotesk",sans-serif;letter-spacing:.08em;color:var(--neon);border:1.5px solid var(--neon);padding:5px 14px;border-radius:30px;box-shadow:0 0 18px rgba(51,255,119,.2) inset}
+.badge i{width:8px;height:8px;border-radius:4px;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:blink 1.6s infinite}
+h1{font:700 clamp(46px,12vw,84px)/.98 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:16px 0 12px;text-shadow:0 0 28px rgba(51,255,119,.35)}
+h1 span{color:var(--neon);text-shadow:0 0 22px var(--glow),0 0 2px var(--neon)}
+.lede{margin:0 auto;max-width:36ch;color:var(--mut);font-size:clamp(16px,2.4vw,18px)}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font:600 14px Inter,sans-serif;color:var(--mut)}
+.stats b{color:var(--neon)}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;margin-bottom:18px;background:linear-gradient(var(--bg) 70%,transparent)}
+.search{flex:1 1 260px;position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2}
+.search input{width:100%;height:50px;border-radius:30px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 18px 0 46px;outline:none}
+.search input::placeholder{color:#6d7b70}
+.search input:focus{border-color:var(--neon);box-shadow:0 0 0 4px rgba(51,255,119,.15)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:44px;padding:0 18px;border-radius:30px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:rgba(51,255,119,.4)}
+.chip[aria-pressed=true]{background:var(--neon);border-color:var(--neon);color:#021006;box-shadow:0 0 18px var(--glow)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:14px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:rgba(51,255,119,.45);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 30px rgba(51,255,119,.12)}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;padding:18px;border-color:rgba(51,255,119,.35);box-shadow:0 0 40px rgba(51,255,119,.08)}
+.cover{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.feat .cover{aspect-ratio:auto;min-height:280px}
+.cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(51,255,119,.13) 1.2px,transparent 1.5px);background-size:16px 16px}
+.cover::after{content:"";position:absolute;left:55%;top:62%;width:90%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(51,255,119,.22),transparent 60%)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.tagrow{position:absolute;left:14px;top:14px;z-index:2;display:flex;gap:6px}
+.tag{font:700 11px "Space Grotesk",sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.7);color:var(--neon);border:1px solid rgba(51,255,119,.5)}
+.tag.new{background:var(--neon);color:#021006;border-color:var(--neon);box-shadow:0 0 14px var(--glow)}
+.body{display:flex;flex-direction:column;flex:1;padding:14px 4px 2px}
+.feat .body{padding:8px 4px}
+.cat{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.1em;color:var(--neon)}
+h2{font:700 24px/1.12 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:6px 0 8px}
+.feat h2{font-size:clamp(28px,3.6vw,40px)}
+.body p{margin:0 0 12px;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.meta span{font:600 13px Inter,sans-serif;background:rgba(51,255,119,.07);border:1px solid var(--line);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.card ul{margin:0 0 18px;padding:0;list-style:none}
+.card li{position:relative;padding:3px 0 3px 26px;font-size:15px}
+.card li::before{content:"";position:absolute;left:2px;top:8px;width:13px;height:13px;border-radius:7px;border:2px dotted var(--neon)}
+
+.btn{position:relative;overflow:hidden;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 10px 0 24px;border:0;border-radius:40px;background:var(--neon);color:#021006;text-decoration:none;font:700 18px "Space Grotesk",sans-serif;letter-spacing:-.01em;box-shadow:0 0 0 1px var(--neon),0 0 26px var(--glow);cursor:pointer;transition:transform .15s,box-shadow .2s;width:100%;text-align:left}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+.btn .ar{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:20px;background:#021006;transition:transform .2s}
+.btn .ar svg{width:18px;height:18px;stroke:var(--neon);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btn span{position:relative}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--neon),0 0 44px var(--glow),0 10px 30px rgba(0,0,0,.5)}
+.btn:hover .ar{transform:translateX(4px) rotate(-8deg)}
+.btn:active{transform:scale(.97)}
+.dl{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:10px;min-height:48px;padding:0 20px;border-radius:40px;border:1.5px solid var(--neon);background:rgba(51,255,119,.06);color:var(--neon);font:700 16px "Space Grotesk",sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s}
+.dl svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dl:hover{background:rgba(51,255,119,.14);box-shadow:0 0 22px var(--glow)}
+.dl:active{transform:scale(.97)}
+.dl:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.next{border-style:dashed;align-items:center;justify-content:center;text-align:center;min-height:240px;color:var(--mut)}
+.next:hover{transform:none;box-shadow:none}
+.next b{display:block;font:700 22px "Space Grotesk",sans-serif;color:var(--ink);margin:12px 0 4px}
+.next .pulse{width:56px;height:56px;margin:0 auto;border-radius:28px;border:2px dotted var(--neon);display:grid;place-items:center;animation:spin 8s linear infinite}
+.next .pulse i{width:10px;height:10px;border-radius:5px;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 10px;border:1.5px dashed var(--line);border-radius:22px}
+.empty b{color:var(--ink)}
+.empty .chip{margin-top:12px}
+
+footer{text-align:center;margin-top:44px;padding:30px 18px;border-top:1px solid var(--line)}
+footer h3{font:700 clamp(26px,5vw,36px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+footer h3 span{color:var(--neon);text-shadow:0 0 18px var(--glow)}
+footer p{margin:0;color:var(--mut)}
+
+/* reader */
+.reader{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:var(--bg)}
+.reader.on{display:flex}
+.rbar{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(3vw,12px) 8px;border-bottom:1px solid var(--line);background:#030503}
+.rback{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--neon);background:transparent;color:var(--neon);font:700 15px "Space Grotesk",sans-serif;cursor:pointer;flex:none}
+.rback:hover{background:var(--neon);color:#030503}
+.rtitle{color:var(--mut);font:500 14px "Space Grotesk",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .dl{margin:0 0 0 auto;width:auto;flex:none;min-height:44px;padding:0 16px;font-size:15px}
+.rpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px max(2vw,8px) 60px;background:#121612}
+.rpages canvas{display:block;margin:0 auto 12px;max-width:100%;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.rstatus{text-align:center;color:var(--mut);padding:30px 10px}
+@media(max-width:460px){.rtitle{display:none}}
+
+/* dialogs */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal[hidden]{display:none}
+.box{position:relative;width:min(430px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--neon);border-radius:26px;padding:30px 22px 20px;box-shadow:0 0 60px var(--glow)}
+.box.wide{width:min(620px,100%)}
+.gbox{text-align:center}
+.box h3{font:700 26px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.box p{margin:0 0 4px;color:var(--mut)}
+.box p b{color:var(--ink)}
+.gbox .btn{margin-top:18px}
+.box small{display:block;margin-top:10px;color:var(--mut);font-size:13px}
+.lockic{width:58px;height:58px;margin:0 auto 12px;border-radius:29px;display:grid;place-items:center;background:rgba(51,255,119,.1);border:1.5px solid var(--neon);box-shadow:0 0 24px var(--glow)}
+.lockic svg{width:26px;height:26px;stroke:var(--neon);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
+.x:hover{color:var(--neon);background:rgba(51,255,119,.08)}
+.gopts{display:grid;gap:10px;margin-top:16px}
+.gopts button{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:700 17px "Space Grotesk",sans-serif;cursor:pointer}
+.gopts button:hover{border-color:var(--neon);box-shadow:0 0 18px var(--glow)}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,20px);width:min(460px,calc(100% - 24px));padding:14px 18px;border-radius:16px;background:#0e130e;border:1px solid var(--neon);box-shadow:0 0 30px var(--glow);font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{border-color:var(--red);box-shadow:0 0 30px rgba(255,107,94,.35)}
+
+/* owner mode */
+.own{position:sticky;top:0;z-index:20;display:none;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:10px 12px;border:1.5px solid var(--neon);border-radius:18px;background:#030503;box-shadow:0 0 30px rgba(51,255,119,.15)}
+.owner .own{display:flex}
+.owner .bar{top:74px}
+.own b{font:700 16px "Space Grotesk",sans-serif;color:var(--neon);margin-right:auto}
+.own .st{flex-basis:100%;order:9;font-size:13px;color:var(--mut)}
+.ob{min-height:44px;padding:0 16px;border-radius:30px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:700 15px "Space Grotesk",sans-serif;cursor:pointer;white-space:nowrap}
+.ob:hover{border-color:var(--neon)}
+.ob.go{background:var(--neon);color:#021006;border-color:var(--neon);box-shadow:0 0 18px var(--glow)}
+.ob.go:disabled{background:var(--card2);color:var(--mut);border-color:var(--line);box-shadow:none;cursor:default}
+.ob.del{color:var(--red);border-color:rgba(255,107,94,.4)}
+.tools{display:none;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.owner .tools{display:flex}
+.tools .ob{min-height:40px;padding:0 12px;font-size:14px;flex:1}
+.owner .next{display:none}
+.addcard{display:none;border:2px dashed var(--neon);align-items:center;justify-content:center;min-height:110px;color:var(--neon);font:700 22px "Space Grotesk",sans-serif;cursor:pointer;background:rgba(51,255,119,.04)}
+.owner .addcard{display:flex}
+.addcard:hover{background:rgba(51,255,119,.1);box-shadow:0 0 30px rgba(51,255,119,.15)}
+form.f{display:grid;gap:14px;margin-top:14px}
+.f label{display:grid;gap:6px;font:600 14px Inter,sans-serif}
+.f label span{color:var(--mut);font-weight:500}
+.f input[type=text],.f input[type=url],.f input[type=password],.f textarea,.f select{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:16px Inter,sans-serif;padding:10px 14px;outline:none}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--neon)}
+.f [hidden]{display:none!important}
+.f input[type=file]{font-size:15px;color:var(--mut)}
+.f input[type=file]::file-selector-button{min-height:44px;margin-right:12px;padding:0 16px;border-radius:30px;border:1.5px solid var(--neon);background:rgba(51,255,119,.08);color:var(--neon);font:700 15px "Space Grotesk",sans-serif;cursor:pointer}
+.f .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:16px;background:var(--card2);border:1.5px solid var(--line)}
+.seg button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--mut);font:700 15px "Space Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--neon);color:#021006}
+.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px!important}
+.chk input{width:22px;height:22px;accent-color:var(--neon)}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:0}
+.fbtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--mut);margin:0}
+.hint a{color:var(--neon)}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin:0;display:grid;gap:12px}
+legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
+@media(max-width:520px){.f .row{grid-template-columns:minmax(0,1fr)}.owner .bar{position:static}}
+
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.card.feat{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px}.feat .cover{min-height:0;aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.btn::before,.badge i,.next .pulse{animation:none}.dart{display:none}.card,.btn,.btn .ar{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="own" id="own">
+    <b>Owner mode</b>
+    <button class="ob" type="button" id="oAdd">+ Add a link</button>
+    <button class="ob" type="button" id="oSet">Settings</button>
+    <button class="ob go" type="button" id="oPub" disabled>Publish changes</button>
+    <button class="ob" type="button" id="oExit">Exit</button>
+    <span class="st" id="oSt">Changes stay on this screen until you press Publish changes.</span>
+  </div>
+
+  <header class="hero" id="hero">
+    <svg aria-hidden="true"><rect class="frame" id="frame" x="2" y="2" rx="30"></rect></svg>
+    <div class="dart" id="dart" aria-hidden="true"></div>
+    <span class="badge"><i></i>100% FREE</span>
+    <h1>Free <span>Tools</span></h1>
+    <p class="lede">The guides from my videos, all in one place. Read them right here, free.</p>
+    <div class="stats"><span><b id="count">0</b> free guides</span><span><b>0</b> sign-ups needed</span><span>New ones every week</span></div>
+  </header>
+
+  <div class="bar">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search guides" autocomplete="off" aria-label="Search guides"></label>
+    <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+  </div>
+
+  <section class="grid" id="list" aria-live="polite"><div class="empty">Loading guides...</div></section>
+
+  <footer>
+    <h3>New tool with <span>every video.</span></h3>
+    <p>Follow so you catch the next one first.</p>
+  </footer>
+</main>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rtitle">
+  <div class="rbar">
+    <button class="rback" type="button" id="rback">&larr; Free Tools</button>
+    <span class="rtitle" id="rtitle"></span>
+    <button class="dl" type="button" id="rdl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</button>
+  </div>
+  <div class="rpages" id="rpages"></div>
+</div>
+
+<div class="modal" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt" hidden>
+  <div class="box gbox">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="lockic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h3 id="gt">Follow to unlock the PDF</h3>
+    <div id="gpick" hidden>
+      <p>Reading here is free. To keep the PDF, follow <b class="nm"></b>. Where did you find the video?</p>
+      <div class="gopts" id="gopts"></div>
+    </div>
+    <div id="gfol" hidden>
+      <p>Reading here is free. To keep the PDF, follow <b class="nm"></b> on <b id="gplat"></b>. That's where the next free tool drops.</p>
+      <a class="btn" id="gfollow" href="#" target="_blank" rel="noopener"><span id="gflab">Follow</span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <button class="dl" type="button" id="gdone" disabled><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>I followed, download it</button>
+      <small id="gnote">Tap Follow first, then come back here.</small>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="edit" role="dialog" aria-modal="true" aria-labelledby="et" hidden>
+  <div class="box wide">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h3 id="et">Add a link</h3>
+    <form class="f" id="ef" novalidate>
+      <div class="seg" role="group" aria-label="Type"><button type="button" data-t="guide">PDF guide</button><button type="button" data-t="link">Website link</button></div>
+      <label>Title<input type="text" name="title" maxlength="80" required placeholder="The 5-Minute Money Reset"></label>
+      <label>Short description <span>(one sentence)</span><input type="text" name="blurb" maxlength="160" placeholder="What they get, in one line."></label>
+      <div class="row">
+        <label>Category<input type="text" name="cat" list="cats" maxlength="24" placeholder="Focus"></label>
+        <label>Button text<input type="text" name="cta" maxlength="32" placeholder="Read the free guide"></label>
+      </div>
+      <label class="g-only">PDF file<input type="file" name="file" accept="application/pdf,.pdf"><span id="fileNow"></span></label>
+      <label class="l-only">Link address<input type="url" name="url" placeholder="https://..." inputmode="url"></label>
+      <label class="g-only">What's inside <span>(one per line, up to 5)</span><textarea name="bullets" placeholder="Grayscale in one tap&#10;A tools-only home screen"></textarea></label>
+      <div class="row">
+        <label>Little tags <span>(comma separated)</span><input type="text" name="meta" maxlength="60" placeholder="8 pages, 10 min read"></label>
+        <label>Picture<select name="art"><option value="book">Book</option><option value="phone">Phone</option><option value="steps">Steps</option><option value="bolt">Lightning</option><option value="money">Money</option><option value="play">Video</option><option value="link">Link</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" name="isNew"> Show a NEW tag</label>
+      <p class="err" id="eerr" role="alert"></p>
+      <div class="fbtns"><button class="ob" type="button" data-close>Cancel</button><button class="ob go" type="submit" id="esave">Add to page</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="sets" role="dialog" aria-modal="true" aria-labelledby="stt" hidden>
+  <div class="box wide">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h3 id="stt">Settings</h3>
+    <form class="f" id="sf" novalidate>
+      <fieldset><legend>Your accounts</legend>
+        <label>Name shown in the follow box<input type="text" name="name" maxlength="40"></label>
+        <label>TikTok profile link<input type="url" name="tiktok" placeholder="https://www.tiktok.com/@..."></label>
+        <label>Instagram profile link<input type="url" name="ig" placeholder="https://www.instagram.com/..."></label>
+        <label>YouTube channel link<input type="url" name="yt" placeholder="https://www.youtube.com/@..."></label>
+        <p class="hint">Leave a box empty to hide that platform. Leave all three empty to let people download without following.</p>
+      </fieldset>
+      <fieldset><legend>GitHub connection (lets Publish save your page)</legend>
+        <div class="row">
+          <label>GitHub username<input type="text" name="owner" autocomplete="off" autocapitalize="off"></label>
+          <label>Repository name<input type="text" name="repo" autocomplete="off" autocapitalize="off" placeholder="free-tools"></label>
+        </div>
+        <label>Access token<input type="password" name="token" autocomplete="off" placeholder="github_pat_..."></label>
+        <p class="hint">The token stays on this device only. Make one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>: pick only this repository, and give Contents "Read and write".</p>
+        <p class="hint" id="ghst"></p>
+      </fieldset>
+      <p class="err" id="serr" role="alert"></p>
+      <div class="fbtns"><button class="ob del" type="button" id="sdis">Disconnect this device</button><button class="ob" type="button" data-close>Cancel</button><button class="ob go" type="submit">Save settings</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<datalist id="cats"></datalist>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const mem = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: k => { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const isHttps = u => /^https:\/\/[^\s]+$/i.test(u || '');
+  const PLAT = { tiktok: 'TikTok', ig: 'Instagram', yt: 'YouTube' };
+  const N = '#33ff77';
+  const fig = (x, y) => `<g fill="#fff"><circle cx="${x}" cy="${y}" r="10"/><path d="M${x-14} ${y+62} L${x-11} ${y+26} Q${x-10} ${y+15} ${x} ${y+15} Q${x+10} ${y+15} ${x+11} ${y+26} L${x+14} ${y+62}Z"/></g>`;
+  const dot = d => `<path d="${d}" fill="none" stroke="${N}" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"/>`;
+  const ART = {
+    phone: `<svg viewBox="0 0 320 200"><rect x="178" y="34" width="90" height="158" rx="17" fill="none" stroke="${N}" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"/><g fill="none" stroke="${N}" stroke-width="2.5"><rect x="193" y="58" width="24" height="24" rx="6"/><rect x="229" y="58" width="24" height="24" rx="6"/><rect x="193" y="150" width="24" height="24" rx="6"/><rect x="229" y="150" width="24" height="24" rx="6"/></g><g fill="#3a4a3e"><rect x="282" y="74" width="16" height="16" rx="4" transform="rotate(20 290 82)"/><rect x="292" y="114" width="14" height="14" rx="4" transform="rotate(-15 299 121)"/></g>${fig(118,124)}</svg>`,
+    steps: `<svg viewBox="0 0 320 200"><g fill="none" stroke="${N}" stroke-width="2.5"><rect x="166" y="158" width="36" height="36" rx="4"/><rect x="208" y="124" width="36" height="70" rx="4"/><rect x="250" y="88" width="36" height="106" rx="4" opacity=".5"/></g>${dot('M132 150 Q154 106 182 140')}${fig(114,134)}</svg>`,
+    book: `<svg viewBox="0 0 320 200">${dot('M170 70 Q210 56 250 70 L250 170 Q210 156 170 170 Z')}${dot('M250 70 Q290 56 300 66 L300 166 Q290 156 250 170')}<g stroke="${N}" stroke-width="2.5" stroke-linecap="round" opacity=".6"><path d="M186 92h48M186 112h48M186 132h34"/></g>${fig(112,128)}</svg>`,
+    bolt: `<svg viewBox="0 0 320 200"><path d="M236 30 L190 112 H226 L206 184 L270 92 H232 Z" fill="none" stroke="${N}" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="0 8" stroke-linecap="round"/>${fig(112,128)}</svg>`,
+    money: `<svg viewBox="0 0 320 200"><circle cx="232" cy="110" r="56" fill="none" stroke="${N}" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"/><text x="232" y="132" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="64" fill="${N}">$</text>${fig(112,128)}</svg>`,
+    play: `<svg viewBox="0 0 320 200"><rect x="168" y="56" width="128" height="96" rx="18" fill="none" stroke="${N}" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"/><path d="M220 84 L252 104 L220 124 Z" fill="${N}"/>${fig(112,128)}</svg>`,
+    link: `<svg viewBox="0 0 320 200"><g fill="none" stroke="${N}" stroke-width="3" stroke-linecap="round"><path d="M214 118 l-14 14 a22 22 0 0 1 -31 -31 l14 -14"/><path d="M226 82 l14 -14 a22 22 0 0 1 31 31 l-14 14"/><path d="M206 110 l36 -36" stroke-dasharray="0 8"/></g>${fig(112,128)}</svg>`
+  };
+  const arrow = '<span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+  const dlIcon = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+
+  let data = { settings: { name: 'Habit Hold', follow: {} }, links: [] };
+  let cat = 'All', q = '', owner = false;
+  const blobs = {};          // id -> {file, url}  PDFs picked in owner mode, not yet published
+  let removedPdfs = [];      // published PDF paths to delete on publish
+  let dirty = false;
+
+  // ---------- toast ----------
+  let toastT = 0;
+  const toast = (msg, bad) => { const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 6500); };
+
+  // ---------- cards ----------
+  const pdfSrc = t => blobs[t.id] ? blobs[t.id].url : t.pdf;
+  const card = (t, feat) => {
+    const isGuide = t.type !== 'link';
+    const main = isGuide
+      ? (pdfSrc(t) ? `<a class="btn" href="#read-${esc(t.id)}" data-read="${esc(t.id)}"><span>${esc(t.cta || 'Read the free guide')}</span>${arrow}</a>` : `<span class="btn" aria-disabled="true"><span>PDF missing</span></span>`)
+      : (isHttps(t.url) ? `<a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener"><span>${esc(t.cta || 'Open')}</span>${arrow}</a>` : `<span class="btn" aria-disabled="true"><span>Link missing</span></span>`);
+    const dl = isGuide && pdfSrc(t) ? `<button class="dl" type="button" data-dl="${esc(t.id)}">${dlIcon}Download PDF</button>` : '';
+    const tools = `<div class="tools"><button class="ob" type="button" data-act="up" data-id="${esc(t.id)}" aria-label="Move up">Up</button><button class="ob" type="button" data-act="down" data-id="${esc(t.id)}" aria-label="Move down">Down</button><button class="ob" type="button" data-act="edit" data-id="${esc(t.id)}">Edit</button><button class="ob del" type="button" data-act="del" data-id="${esc(t.id)}">Delete</button></div>`;
+    return `<article class="card${feat ? ' feat' : ''}">
+      ${feat ? '' : tools}
+      <div class="cover">${ART[t.art] || ART.book}<div class="tagrow">${t.isNew ? '<span class="tag new">NEW</span>' : ''}<span class="tag">FREE</span></div></div>
+      <div class="body">
+        ${feat ? tools : ''}
+        ${t.cat ? `<span class="cat">${esc(String(t.cat).toUpperCase())}</span>` : ''}
+        <h2>${esc(t.title)}</h2>
+        ${t.blurb ? `<p>${esc(t.blurb)}</p>` : ''}
+        ${(t.meta || []).length ? `<div class="meta">${t.meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
+        ${(t.bullets || []).length ? `<ul>${t.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+        ${main}${dl}
+      </div>
+    </article>`;
+  };
+
+  const render = () => {
+    const L = data.links;
+    const cats = ['All', ...new Set(L.map(t => t.cat).filter(Boolean))];
+    if (!cats.includes(cat)) cat = 'All';
+    $('chips').innerHTML = cats.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
+    $('cats').innerHTML = cats.slice(1).map(c => `<option value="${esc(c)}">`).join('');
+    $('count').textContent = L.filter(t => t.type !== 'link').length;
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const shown = L.filter(t => (cat === 'All' || t.cat === cat) &&
+      words.every(w => [t.title, t.cat, t.blurb, ...(t.bullets || [])].join(' ').toLowerCase().includes(w)));
+    const filtering = cat !== 'All' || words.length > 0;
+    const add = `<button class="card addcard" type="button" data-act="add">+ Add a link</button>`;
+    if (!shown.length) {
+      $('list').innerHTML = (owner ? add : '') + `<div class="empty"><b>${L.length ? 'No guides match that yet.' : 'No guides yet.'}</b><br>${L.length ? 'Try another word, or check back after the next video.<br><button class="chip" type="button" data-act="reset">Show all guides</button>' : 'Check back after the next video.'}</div>`;
+      return;
+    }
+    $('list').innerHTML = (owner ? add : '') + shown.map((t, i) => card(t, i === 0 && !filtering && !owner)).join('') +
+      (filtering ? '' : `<article class="card next"><div><div class="pulse"><i></i></div><b>Next tool drops soon</b>Follow so you catch it first.</div></article>`);
+  };
+
+  $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; render(); });
+  $('q').addEventListener('input', e => { q = e.target.value; render(); });
+
+  // ---------- reader (renders the PDF on the page, so reading is free) ----------
+  let pdfjsP = null, readSeq = 0, reading = null, pushed = false;
+  const loadPdfjs = () => pdfjsP || (pdfjsP = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(window.pdfjsLib); };
+    s.onerror = () => { pdfjsP = null; rej(new Error('pdfjs')); };
+    document.head.appendChild(s);
+  }));
+  const openReader = async id => {
+    const t = data.links.find(x => x.id === id && x.type !== 'link');
+    if (!t || !pdfSrc(t)) return closeReader(true);
+    reading = t;
+    $('rtitle').textContent = t.title;
+    $('reader').classList.add('on'); document.body.classList.add('lock'); $('rback').focus();
+    const box = $('rpages'), seq = ++readSeq;
+    box.innerHTML = '<div class="rstatus" id="rst">Opening the guide...</div>';
+    try {
+      const lib = await loadPdfjs();
+      const doc = await lib.getDocument(pdfSrc(t)).promise;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      for (let i = 1; i <= doc.numPages; i++) {
+        if (seq !== readSeq) return;
+        const page = await doc.getPage(i);
+        const w = Math.min(900, box.clientWidth - 16);
+        const vp = page.getViewport({ scale: (w / page.getViewport({ scale: 1 }).width) * dpr });
+        const c = document.createElement('canvas');
+        c.width = Math.floor(vp.width); c.height = Math.floor(vp.height); c.style.width = w + 'px';
+        c.setAttribute('aria-label', `Page ${i} of ${doc.numPages}`);
+        c.addEventListener('contextmenu', e => e.preventDefault());
+        const st = $('rst');
+        box.insertBefore(c, st);
+        if (st) st.textContent = i < doc.numPages ? `Loading page ${i + 1} of ${doc.numPages}...` : '';
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      }
+      const st = $('rst'); if (st) st.remove();
+    } catch (e) {
+      if (seq === readSeq) box.innerHTML = '<div class="rstatus">Could not open this guide. Check your connection and try again.</div>';
+    }
+  };
+  const closeReader = quiet => {
+    readSeq++; reading = null;
+    $('reader').classList.remove('on'); document.body.classList.remove('lock');
+    if (!quiet && /^#read-/.test(location.hash)) {
+      if (pushed) { pushed = false; history.back(); }
+      else try { history.replaceState(null, '', location.pathname + location.search + (owner ? '#admin' : '')); } catch (e) {}
+    }
+  };
+  $('rback').addEventListener('click', () => closeReader());
+  $('rdl').addEventListener('click', () => reading && askDownload(reading));
+  addEventListener('hashchange', () => {
+    const h = location.hash.slice(1);
+    if (h.startsWith('read-')) openReader(h.slice(5));
+    else if ($('reader').classList.contains('on')) { pushed = false; closeReader(true); }
+  });
+
+  // ---------- follow to download ----------
+  const tag = location.hash.slice(1).toLowerCase();
+  let src = PLAT[tag] ? tag : mem.get('hh-src');
+  if (PLAT[tag]) { mem.set('hh-src', tag); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  let followed = mem.get('hh-followed') === '1';
+  let pending = null, lastFocus = null, gateT = 0;
+  const follows = () => Object.keys(PLAT).filter(k => isHttps((data.settings.follow || {})[k]));
+  const inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Snapchat/i.test(navigator.userAgent);
+  const doDownload = t => {
+    const a = document.createElement('a');
+    a.href = pdfSrc(t);
+    a.download = (t.pdf || t.id + '.pdf').split('/').pop();
+    document.body.appendChild(a); a.click(); a.remove();
+    toast(inApp ? "Downloading... If nothing happens, tap the menu (•••) and choose Open in browser, then press Download PDF again." : 'Downloading your PDF...');
+  };
+  const showPlatform = k => {
+    $('gplat').textContent = PLAT[k];
+    $('gflab').textContent = 'Follow on ' + PLAT[k];
+    $('gfollow').href = data.settings.follow[k];
+    $('gdone').disabled = true; $('gnote').textContent = 'Tap Follow first, then come back here.';
+    $('gpick').hidden = true; $('gfol').hidden = false;
+  };
+  const askDownload = t => {
+    const fl = follows();
+    if (followed || owner || !fl.length) return doDownload(t);
+    pending = t; lastFocus = document.activeElement;
+    document.querySelectorAll('#gate .nm').forEach(n => n.textContent = data.settings.name || 'me');
+    $('gopts').innerHTML = fl.map(k => `<button type="button" data-src="${k}">${PLAT[k]}</button>`).join('');
+    $('gate').hidden = false;
+    if (src && fl.includes(src)) { showPlatform(src); $('gfollow').focus(); }
+    else if (fl.length === 1) { showPlatform(fl[0]); $('gfollow').focus(); }
+    else { $('gfol').hidden = true; $('gpick').hidden = false; $('gopts').querySelector('button').focus(); }
+  };
+  $('gopts').addEventListener('click', e => { const b = e.target.closest('[data-src]'); if (!b) return; src = b.dataset.src; mem.set('hh-src', src); showPlatform(src); $('gfollow').focus(); });
+  $('gfollow').addEventListener('click', () => {
+    $('gnote').textContent = 'Follow, then come back here.';
+    clearTimeout(gateT);
+    gateT = setTimeout(() => { $('gdone').disabled = false; $('gnote').textContent = 'Thanks for the follow!'; }, 4000);
+  });
+  $('gdone').addEventListener('click', () => { followed = true; mem.set('hh-followed', '1'); closeModal($('gate')); if (pending) doDownload(pending); });
+
+  // ---------- modals ----------
+  const closeModal = m => { m.hidden = true; clearTimeout(gateT); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(m); }));
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const m = [...document.querySelectorAll('.modal')].find(x => !x.hidden);
+    if (m) closeModal(m); else if ($('reader').classList.contains('on')) closeReader();
+  });
+
+  // ---------- clicks on the list ----------
+  $('list').addEventListener('click', e => {
+    const r = e.target.closest('[data-read]');
+    if (r) { e.preventDefault(); pushed = true; location.hash = 'read-' + r.dataset.read; return; }
+    const d = e.target.closest('[data-dl]');
+    if (d) { const t = data.links.find(x => x.id === d.dataset.dl); if (t) askDownload(t); return; }
+    const a = e.target.closest('[data-act]');
+    if (!a) return;
+    const act = a.dataset.act, i = data.links.findIndex(x => x.id === a.dataset.id);
+    if (act === 'reset') { q = ''; cat = 'All'; $('q').value = ''; render(); }
+    else if (act === 'add') openEditor(null);
+    else if (act === 'edit' && i >= 0) openEditor(data.links[i]);
+    else if ((act === 'up' && i > 0) || (act === 'down' && i >= 0 && i < data.links.length - 1)) {
+      const j = act === 'up' ? i - 1 : i + 1;
+      [data.links[i], data.links[j]] = [data.links[j], data.links[i]];
+      changed(); render();
+      const btn = document.querySelector(`[data-act="${act}"][data-id="${CSS.escape(data.links[j].id)}"]`); if (btn) btn.focus();
+    }
+    else if (act === 'del' && i >= 0) {
+      const t = data.links[i];
+      if (!a.dataset.sure) { a.dataset.sure = '1'; a.textContent = 'Sure?'; setTimeout(() => { if (a.isConnected) { delete a.dataset.sure; a.textContent = 'Delete'; } }, 3000); return; }
+      if (t.pdf && !data.links.some((x, k) => k !== i && x.pdf === t.pdf)) removedPdfs.push(t.pdf);
+      if (blobs[t.id]) { URL.revokeObjectURL(blobs[t.id].url); delete blobs[t.id]; }
+      data.links.splice(i, 1);
+      changed(); render(); toast(`Removed "${t.title}". Press Publish changes to make it live.`);
+    }
+  });
+
+  // ---------- owner mode ----------
+  const changed = () => { dirty = true; $('oPub').disabled = false; $('oPub').textContent = 'Publish changes'; $('oSt').textContent = 'You have changes that are not live yet. Press Publish changes.'; };
+  addEventListener('beforeunload', e => { if (owner && dirty) { e.preventDefault(); e.returnValue = ''; } });
+  const enterOwner = () => { owner = true; document.body.classList.add('owner'); render(); };
+  $('oExit').addEventListener('click', () => {
+    if (dirty && !confirmLeave()) return;
+    owner = false; document.body.classList.remove('owner');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    render();
+  });
+  let leaveArmed = false;
+  const confirmLeave = () => { if (leaveArmed) return true; leaveArmed = true; toast('You have changes that are not live. Press Exit again to leave without publishing.', true); setTimeout(() => leaveArmed = false, 5000); return false; };
+  $('oAdd').addEventListener('click', () => openEditor(null));
+
+  const slugify = s => (String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-').slice(0, 50).replace(/-+$/, '')) || 'guide';
+  const uniqueId = base => { let id = base, n = 2; while (data.links.some(x => x.id === id)) id = `${base}-${n++}`; return id; };
+
+  // editor
+  let editing = null, etype = 'guide';
+  const ef = $('ef');
+  const setType = t => {
+    etype = t;
+    ef.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+    ef.querySelectorAll('.g-only').forEach(x => x.hidden = t !== 'guide');
+    ef.querySelectorAll('.l-only').forEach(x => x.hidden = t !== 'link');
+    ef.cta.placeholder = t === 'guide' ? 'Read the free guide' : 'Open';
+  };
+  ef.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setType(b.dataset.t); });
+  const openEditor = t => {
+    editing = t; lastFocus = document.activeElement;
+    ef.reset(); $('eerr').textContent = '';
+    $('et').textContent = t ? 'Edit link' : 'Add a link';
+    $('esave').textContent = t ? 'Save changes' : 'Add to page';
+    setType(t ? (t.type === 'link' ? 'link' : 'guide') : 'guide');
+    if (t) {
+      ef.title.value = t.title || ''; ef.blurb.value = t.blurb || ''; ef.cat.value = t.cat || ''; ef.cta.value = t.cta || '';
+      ef.url.value = t.url || ''; ef.bullets.value = (t.bullets || []).join('\n'); ef.meta.value = (t.meta || []).join(', ');
+      ef.art.value = ART[t.art] ? t.art : 'book'; ef.isNew.checked = !!t.isNew;
+    } else ef.isNew.checked = true;
+    $('fileNow').textContent = t && (t.pdf || blobs[t.id]) ? 'Current file: ' + (blobs[t.id] ? blobs[t.id].file.name : t.pdf.split('/').pop()) + '. Pick a new file only to replace it.' : '';
+    $('edit').hidden = false; ef.title.focus();
+  };
+  ef.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = m => { $('eerr').textContent = m; };
+    const title = ef.title.value.trim();
+    if (!title) return err('Give it a title.');
+    const file = ef.file.files[0];
+    const url = ef.url.value.trim();
+    if (etype === 'guide') {
+      if (file && !/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') return err('That file is not a PDF.');
+      if (file && file.size > 20 * 1024 * 1024) return err('That PDF is over 20 MB. Please make it smaller (export it again with smaller pictures).');
+      if (!file && !(editing && (editing.pdf || blobs[editing.id]))) return err('Pick the PDF file.');
+    } else if (!isHttps(url)) return err('Paste a full link that starts with https://');
+    const t = editing || { id: uniqueId(slugify(title)) };
+    Object.assign(t, {
+      type: etype, title, blurb: ef.blurb.value.trim(), cat: ef.cat.value.trim(), cta: ef.cta.value.trim(),
+      art: ef.art.value, isNew: ef.isNew.checked,
+      meta: ef.meta.value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 4)
+    });
+    if (etype === 'guide') {
+      t.bullets = ef.bullets.value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 5);
+      delete t.url;
+      if (file) {
+        if (blobs[t.id]) URL.revokeObjectURL(blobs[t.id].url);
+        blobs[t.id] = { file, url: URL.createObjectURL(file) };
+        const path = `guides/${t.id}.pdf`;
+        if (t.pdf && t.pdf !== path && !data.links.some(x => x !== t && x.pdf === t.pdf)) removedPdfs.push(t.pdf);
+        t.pdf = path;
+        removedPdfs = removedPdfs.filter(p => p !== path);
+      }
+    } else {
+      if (t.pdf && !data.links.some(x => x !== t && x.pdf === t.pdf)) removedPdfs.push(t.pdf);
+      if (blobs[t.id]) { URL.revokeObjectURL(blobs[t.id].url); delete blobs[t.id]; }
+      delete t.pdf; t.bullets = []; t.url = url;
+    }
+    if (!editing) data.links.unshift(t);
+    $('edit').hidden = true;
+    changed(); cat = 'All'; q = ''; $('q').value = ''; render();
+    toast(`${editing ? 'Saved' : 'Added'} "${title}". Press Publish changes to make it live.`);
+  });
+
+  // settings + GitHub
+  const sf = $('sf');
+  const guessRepo = () => {
+    const h = location.hostname, seg = location.pathname.split('/').filter(Boolean)[0];
+    return h.endsWith('.github.io') ? { owner: h.split('.')[0], repo: seg && !seg.includes('.') ? seg : h } : { owner: '', repo: '' };
+  };
+  const getGh = () => { try { return JSON.parse(mem.get('ft-gh') || 'null'); } catch (e) { return null; } };
+  const openSettings = msg => {
+    lastFocus = document.activeElement;
+    const s = data.settings, f = s.follow || {}, g = getGh() || guessRepo();
+    sf.name.value = s.name || ''; sf.tiktok.value = f.tiktok || ''; sf.ig.value = f.ig || ''; sf.yt.value = f.yt || '';
+    sf.owner.value = g.owner || ''; sf.repo.value = g.repo || ''; sf.token.value = g.token || '';
+    $('ghst').textContent = getGh() ? 'This device is connected.' : 'Not connected yet.';
+    $('serr').textContent = msg || '';
+    $('sets').hidden = false; (msg ? sf.token : sf.name).focus();
+  };
+  $('oSet').addEventListener('click', () => openSettings());
+  $('sdis').addEventListener('click', () => { mem.del('ft-gh'); sf.token.value = ''; $('ghst').textContent = 'Disconnected. The token was removed from this device.'; });
+  sf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = m => { $('serr').textContent = m; };
+    const fol = {};
+    for (const k of Object.keys(PLAT)) { const v = sf[k].value.trim(); if (v && !isHttps(v)) return err(`The ${PLAT[k]} link must start with https://`); if (v) fol[k] = v; }
+    const g = { owner: sf.owner.value.trim(), repo: sf.repo.value.trim(), token: sf.token.value.trim() };
+    if (g.token || g.owner || g.repo) {
+      if (!g.owner || !g.repo || !g.token) return err('Fill in the GitHub username, repository name and token, or leave all three empty.');
+      err('Checking the connection...');
+      try { await checkGh(g); } catch (x) { return err(x.message); }
+      mem.set('ft-gh', JSON.stringify(g));
+    }
+    const ns = { name: sf.name.value.trim() || 'me', follow: fol };
+    if (JSON.stringify(ns) !== JSON.stringify(data.settings)) { data.settings = ns; changed(); }
+    err(''); $('sets').hidden = true; render();
+    toast(dirty ? 'Settings saved. Press Publish changes to make them live.' : 'Settings saved.');
+  });
+
+  const gh = (g, path, opts = {}) => fetch(`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}${path}`, {
+    ...opts, headers: { Authorization: 'Bearer ' + g.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
+  });
+  const ghError = r => r.status === 401 ? 'GitHub did not accept the token. Make a new one and paste it again.'
+    : r.status === 404 ? 'GitHub could not find that repository with this token. Check the username, the repository name, and that the token includes this repository.'
+    : r.status === 403 ? 'The token is not allowed to change files. Give it Contents: Read and write.'
+    : `GitHub said no (error ${r.status}). Try again in a minute.`;
+  const checkGh = async g => {
+    let r; try { r = await gh(g, ''); } catch (e) { throw new Error('Could not reach GitHub. Check your connection.'); }
+    if (!r.ok) throw new Error(ghError(r));
+    const j = await r.json();
+    if (j.permissions && !j.permissions.push) throw new Error('The token can read but not save. Give it Contents: Read and write.');
+  };
+  const shaOf = async (g, path) => { const r = await gh(g, `/contents/${path}`); if (r.status === 404) return null; if (!r.ok) throw new Error(ghError(r)); return (await r.json()).sha; };
+  const putFile = async (g, path, b64, msg) => {
+    const sha = await shaOf(g, path);
+    const r = await gh(g, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64, ...(sha ? { sha } : {}) }) });
+    if (!r.ok) throw new Error(ghError(r));
+  };
+  const delFile = async (g, path) => { const sha = await shaOf(g, path); if (!sha) return; const r = await gh(g, `/contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message: 'Remove ' + path, sha }) }); if (!r.ok && r.status !== 404) throw new Error(ghError(r)); };
+  const fileB64 = f => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = () => rej(new Error('Could not read the PDF file.')); fr.readAsDataURL(f); });
+  const textB64 = s => { const b = new TextEncoder().encode(s); let out = ''; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); };
+
+  $('oPub').addEventListener('click', async () => {
+    const g = getGh();
+    if (!g) return openSettings('Connect GitHub once on this device so Publish can save your page.');
+    const btn = $('oPub'), st = $('oSt');
+    btn.disabled = true; btn.textContent = 'Publishing...';
+    try {
+      const ids = Object.keys(blobs).filter(id => data.links.some(x => x.id === id));
+      let n = 0;
+      for (const id of ids) {
+        const t = data.links.find(x => x.id === id);
+        st.textContent = `Uploading PDF ${++n} of ${ids.length}: ${t.title}...`;
+        await putFile(g, t.pdf, await fileB64(blobs[id].file), 'Add guide: ' + t.title);
+      }
+      st.textContent = 'Saving your links...';
+      const clean = { settings: data.settings, links: data.links.map(({ ...t }) => t) };
+      await putFile(g, 'links.json', textB64(JSON.stringify(clean, null, 2) + '\n'), 'Update links');
+      for (const p of [...new Set(removedPdfs)]) { if (!data.links.some(x => x.pdf === p)) { st.textContent = 'Cleaning up old files...'; await delFile(g, p).catch(() => {}); } }
+      removedPdfs = [];
+      ids.forEach(id => delete blobs[id]);
+      dirty = false; btn.textContent = 'Published';
+      st.textContent = 'Published. Your live page updates in about 1 to 2 minutes.';
+      toast('Published! Your live page updates in about 1 to 2 minutes.');
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Publish changes';
+      st.textContent = e.message;
+      toast(e.message, true);
+    }
+  });
+
+  // ---------- load ----------
+  fetch('links.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(j => {
+      data = { settings: Object.assign({ name: 'me', follow: {} }, j.settings), links: Array.isArray(j.links) ? j.links : [] };
+      render();
+      if (/^#admin$/i.test(location.hash)) enterOwner();
+      const h = location.hash.slice(1);
+      if (h.startsWith('read-')) openReader(h.slice(5));
+    })
+    .catch(() => { $('list').innerHTML = '<div class="empty"><b>Could not load the guides.</b><br>Refresh the page to try again.</div>'; });
+  addEventListener('hashchange', () => { if (/^#admin$/i.test(location.hash) && !owner) enterOwner(); });
+
+  // ---------- the dart circles the title ----------
+  const hero = $('hero'), frame = $('frame'), dart = $('dart');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let L = 1, start = 0;
+  const size = () => { frame.setAttribute('width', Math.max(10, hero.clientWidth - 4)); frame.setAttribute('height', Math.max(10, hero.clientHeight - 4)); L = frame.getTotalLength() || 1; };
+  const heroRO = new ResizeObserver(size); heroRO.observe(hero); size();
+  const dots = len => { const n = Math.floor(len / 13); return (n > 0 ? Array(n).fill('0 13').join(' ') + ' ' : '') + `0 ${L + 30}`; };
+  if (reduce) { frame.style.strokeDasharray = '0 13'; dart.style.display = 'none'; }
+  else {
+    const tick = now => {
+      if (!start) start = now;
+      const t = (now - start) / 1000, draw = Math.min(1, t / 1.5);
+      frame.style.strokeDasharray = draw < 1 ? dots(draw * L) : '0 13';
+      const p = frame.getPointAtLength(draw < 1 ? draw * L : (L + (t - 1.5) * 170) % L);
+      dart.style.transform = `translate(${p.x - 5}px, ${p.y - 5}px)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+</script>
+</body>
+</html>
