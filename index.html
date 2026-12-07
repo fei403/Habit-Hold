@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Tools</title>
-<meta name="description" content="Free guides from Habit Hold. Read them right here or download the PDF, free.">
+<meta name="description" content="Free guides, tools and open-source finds from Habit Hold videos. All free.">
 <meta name="theme-color" content="#030503">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -155,6 +155,7 @@ form.f{display:grid;gap:14px;margin-top:14px}
 .f textarea{min-height:96px;resize:vertical}
 .f input:focus,.f textarea:focus,.f select:focus{border-color:var(--neon)}
 .f [hidden]{display:none!important}
+.host{display:block;margin-top:10px;text-align:center;font:500 13px Inter,sans-serif;color:var(--mut)}
 .f input[type=file]{font-size:15px;color:var(--mut)}
 .f input[type=file]::file-selector-button{min-height:44px;margin-right:12px;padding:0 16px;border-radius:30px;border:1.5px solid var(--neon);background:rgba(51,255,119,.08);color:var(--neon);font:700 15px "Space Grotesk",sans-serif;cursor:pointer}
 .f .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -194,16 +195,16 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     <div class="dart" id="dart" aria-hidden="true"></div>
     <span class="badge"><i></i>100% FREE</span>
     <h1>Free <span>Tools</span></h1>
-    <p class="lede">The guides from my videos, all in one place. Read them right here, free.</p>
-    <div class="stats"><span><b id="count">0</b> free guides</span><span><b>0</b> sign-ups needed</span><span>New ones every week</span></div>
+    <p class="lede">Every guide, tool and open-source find from my videos, all in one place. All free.</p>
+    <div class="stats"><span><b id="count">0</b> free tools</span><span><b>0</b> sign-ups needed</span><span>New ones every week</span></div>
   </header>
 
   <div class="bar">
-    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search guides" autocomplete="off" aria-label="Search guides"></label>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search tools, guides, repos" autocomplete="off" aria-label="Search"></label>
     <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
   </div>
 
-  <section class="grid" id="list" aria-live="polite"><div class="empty">Loading guides...</div></section>
+  <section class="grid" id="list" aria-live="polite"><div class="empty">Loading...</div></section>
 
   <footer>
     <h3>New tool with <span>every video.</span></h3>
@@ -225,7 +226,7 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
     <h3 id="et">Add a link</h3>
     <form class="f" id="ef" novalidate>
-      <div class="seg" role="group" aria-label="Type"><button type="button" data-t="guide">PDF guide</button><button type="button" data-t="link">Website link</button></div>
+      <div class="seg" role="group" aria-label="Type"><button type="button" data-t="guide">PDF guide</button><button type="button" data-t="link">Link (site, app, GitHub)</button></div>
       <label>Title<input type="text" name="title" maxlength="80" required placeholder="The 5-Minute Money Reset"></label>
       <label>Short description <span>(one sentence)</span><input type="text" name="blurb" maxlength="160" placeholder="What they get, in one line."></label>
       <div class="row">
@@ -234,10 +235,10 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
       </div>
       <label class="g-only">PDF file<input type="file" name="file" accept="application/pdf,.pdf"><span id="fileNow"></span></label>
       <label class="l-only">Link address<input type="url" name="url" placeholder="https://..." inputmode="url"></label>
-      <label class="g-only">What's inside <span>(one per line, up to 5)</span><textarea name="bullets" placeholder="Grayscale in one tap&#10;A tools-only home screen"></textarea></label>
+      <label><span class="g-only">What's inside</span><span class="l-only">Why it's great</span> <span>(one per line, up to 5)</span><textarea name="bullets" placeholder="Grayscale in one tap&#10;A tools-only home screen"></textarea></label>
       <div class="row">
         <label>Little tags <span>(comma separated)</span><input type="text" name="meta" maxlength="60" placeholder="8 pages, 10 min read"></label>
-        <label>Picture<select name="art"><option value="book">Book</option><option value="phone">Phone</option><option value="steps">Steps</option><option value="bolt">Lightning</option><option value="money">Money</option><option value="play">Video</option><option value="link">Link</option></select></label>
+        <label>Picture<select name="art"><option value="book">Book</option><option value="phone">Phone</option><option value="steps">Steps</option><option value="bolt">Lightning</option><option value="money">Money</option><option value="play">Video</option><option value="link">Link</option><option value="code">Code</option><option value="repo">Open source</option><option value="star">Star</option><option value="tool">Tool</option><option value="globe">Website</option></select></label>
       </div>
       <label class="chk"><input type="checkbox" name="isNew"> Show a NEW tag</label>
       <p class="err" id="eerr" role="alert"></p>
@@ -254,7 +255,7 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
       <fieldset><legend>GitHub connection (lets Publish save your page)</legend>
         <div class="row">
           <label>GitHub username<input type="text" name="owner" autocomplete="off" autocapitalize="off"></label>
-          <label>Repository name<input type="text" name="repo" autocomplete="off" autocapitalize="off" placeholder="free-tools"></label>
+          <label>Repository name<input type="text" name="repo" autocomplete="off" autocapitalize="off" placeholder="Habit-Hold"></label>
         </div>
         <label>Access token<input type="password" name="token" autocomplete="off" placeholder="github_pat_..."></label>
         <p class="hint">The token stays on this device only. Make one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>: pick only this repository, and give Contents "Read and write".</p>
@@ -289,6 +290,11 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     bolt: `<svg viewBox="0 0 320 200"><path d="M236 30 L190 112 H226 L206 184 L270 92 H232 Z" fill="none" stroke="${N}" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="0 8" stroke-linecap="round"/>${fig(112,128)}</svg>`,
     money: `<svg viewBox="0 0 320 200"><circle cx="232" cy="110" r="56" fill="none" stroke="${N}" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"/><text x="232" y="132" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="64" fill="${N}">$</text>${fig(112,128)}</svg>`,
     play: `<svg viewBox="0 0 320 200"><rect x="168" y="56" width="128" height="96" rx="18" fill="none" stroke="${N}" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"/><path d="M220 84 L252 104 L220 124 Z" fill="${N}"/>${fig(112,128)}</svg>`,
+    code: `<svg viewBox="0 0 320 200"><rect x="166" y="48" width="134" height="110" rx="16" fill="none" stroke="${N}" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"/><g fill="none" stroke="${N}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M210 84 L190 104 L210 124"/><path d="M256 84 L276 104 L256 124"/><path d="M242 78 L224 130" opacity=".6"/></g>${fig(112,128)}</svg>`,
+    repo: `<svg viewBox="0 0 320 200"><g fill="none" stroke="${N}" stroke-width="3" stroke-linecap="round"><circle cx="200" cy="56" r="11"/><circle cx="200" cy="160" r="11"/><circle cx="266" cy="80" r="11"/><path d="M200 67 V149"/><path d="M266 91 Q266 124 212 150" stroke-dasharray="0 8"/></g>${fig(112,128)}</svg>`,
+    star: `<svg viewBox="0 0 320 200"><path d="M234 36 L252 82 L300 84 L262 114 L276 162 L234 134 L192 162 L206 114 L168 84 L216 82 Z" fill="none" stroke="${N}" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="0 8" stroke-linecap="round"/>${fig(112,128)}</svg>`,
+    tool: `<svg viewBox="0 0 320 200"><g fill="none" stroke="${N}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M270 52 a30 30 0 0 0 -40 38 L184 136 a12 12 0 0 0 17 17 L247 107 a30 30 0 0 0 38 -40 L268 84 L252 80 L248 64 Z"/></g>${fig(112,128)}</svg>`,
+    globe: `<svg viewBox="0 0 320 200"><g fill="none" stroke="${N}" stroke-width="2.5" stroke-linecap="round"><circle cx="234" cy="104" r="58" stroke-dasharray="0 8"/><ellipse cx="234" cy="104" rx="24" ry="58"/><path d="M178 88 H290 M178 120 H290"/></g>${fig(112,128)}</svg>`,
     link: `<svg viewBox="0 0 320 200"><g fill="none" stroke="${N}" stroke-width="3" stroke-linecap="round"><path d="M214 118 l-14 14 a22 22 0 0 1 -31 -31 l14 -14"/><path d="M226 82 l14 -14 a22 22 0 0 1 31 31 l-14 14"/><path d="M206 110 l36 -36" stroke-dasharray="0 8"/></g>${fig(112,128)}</svg>`
   };
   const arrow = '<span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
@@ -311,7 +317,8 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     const main = isGuide
       ? (pdfSrc(t) ? `<a class="btn" href="#read-${esc(t.id)}" data-read="${esc(t.id)}"><span>${esc(t.cta || 'Read the free guide')}</span>${arrow}</a>` : `<span class="btn" aria-disabled="true"><span>PDF missing</span></span>`)
       : (isHttps(t.url) ? `<a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener"><span>${esc(t.cta || 'Open')}</span>${arrow}</a>` : `<span class="btn" aria-disabled="true"><span>Link missing</span></span>`);
-    const dl = isGuide && pdfSrc(t) ? `<button class="dl" type="button" data-dl="${esc(t.id)}">${dlIcon}Download PDF</button>` : '';
+    const host = !isGuide && isHttps(t.url) ? (() => { try { return new URL(t.url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })() : '';
+    const dl = host ? `<span class="host">${esc(host)}</span>` : isGuide && pdfSrc(t) ? `<button class="dl" type="button" data-dl="${esc(t.id)}">${dlIcon}Download PDF</button>` : '';
     const tools = `<div class="tools"><button class="ob" type="button" data-act="up" data-id="${esc(t.id)}" aria-label="Move up">Up</button><button class="ob" type="button" data-act="down" data-id="${esc(t.id)}" aria-label="Move down">Down</button><button class="ob" type="button" data-act="edit" data-id="${esc(t.id)}">Edit</button><button class="ob del" type="button" data-act="del" data-id="${esc(t.id)}">Delete</button></div>`;
     return `<article class="card${feat ? ' feat' : ''}">
       ${feat ? '' : tools}
@@ -334,14 +341,14 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     if (!cats.includes(cat)) cat = 'All';
     $('chips').innerHTML = cats.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
     $('cats').innerHTML = cats.slice(1).map(c => `<option value="${esc(c)}">`).join('');
-    $('count').textContent = L.filter(t => t.type !== 'link').length;
+    $('count').textContent = L.length;
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const shown = L.filter(t => (cat === 'All' || t.cat === cat) &&
-      words.every(w => [t.title, t.cat, t.blurb, ...(t.bullets || [])].join(' ').toLowerCase().includes(w)));
+      words.every(w => [t.title, t.cat, t.blurb, t.url, ...(t.meta || []), ...(t.bullets || [])].join(' ').toLowerCase().includes(w)));
     const filtering = cat !== 'All' || words.length > 0;
     const add = `<button class="card addcard" type="button" data-act="add">+ Add a link</button>`;
     if (!shown.length) {
-      $('list').innerHTML = (owner ? add : '') + `<div class="empty"><b>${L.length ? 'No guides match that yet.' : 'No guides yet.'}</b><br>${L.length ? 'Try another word, or check back after the next video.<br><button class="chip" type="button" data-act="reset">Show all guides</button>' : 'Check back after the next video.'}</div>`;
+      $('list').innerHTML = (owner ? add : '') + `<div class="empty"><b>${L.length ? 'Nothing matches that yet.' : 'Nothing here yet.'}</b><br>${L.length ? 'Try another word, or check back after the next video.<br><button class="chip" type="button" data-act="reset">Show everything</button>' : 'Check back after the next video.'}</div>`;
       return;
     }
     $('list').innerHTML = (owner ? add : '') + shown.map((t, i) => card(t, i === 0 && !filtering && !owner)).join('') +
@@ -488,7 +495,14 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
     ef.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
     ef.querySelectorAll('.g-only').forEach(x => x.hidden = t !== 'guide');
     ef.querySelectorAll('.l-only').forEach(x => x.hidden = t !== 'link');
-    ef.cta.placeholder = t === 'guide' ? 'Read the free guide' : 'Open';
+    ef.cta.placeholder = t === 'guide' ? 'Read the free guide' : 'Open it';
+    ef.title.placeholder = t === 'guide' ? 'The 5-Minute Money Reset' : 'Excalidraw';
+    ef.blurb.placeholder = t === 'guide' ? 'What they get, in one line.' : 'What it does, in one line.';
+    ef.cat.placeholder = t === 'guide' ? 'Focus' : 'Open source';
+    ef.meta.placeholder = t === 'guide' ? '8 pages, 10 min read' : 'Free forever, No sign-up';
+    ef.bullets.placeholder = t === 'guide' ? 'Grayscale in one tap\nA tools-only home screen' : 'Works in your browser\nNo account needed';
+    if (!editing && t === 'link' && ef.art.value === 'book') ef.art.value = 'link';
+    if (!editing && t === 'guide' && ef.art.value === 'link') ef.art.value = 'book';
   };
   ef.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setType(b.dataset.t); });
   const openEditor = t => {
@@ -523,8 +537,8 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
       art: ef.art.value, isNew: ef.isNew.checked,
       meta: ef.meta.value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 4)
     });
+    t.bullets = ef.bullets.value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 5);
     if (etype === 'guide') {
-      t.bullets = ef.bullets.value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 5);
       delete t.url;
       if (file) {
         if (blobs[t.id]) URL.revokeObjectURL(blobs[t.id].url);
@@ -533,7 +547,7 @@ legend{padding:0 6px;font:700 14px "Space Grotesk",sans-serif;color:var(--neon)}
       }
     } else {
       if (blobs[t.id]) { URL.revokeObjectURL(blobs[t.id].url); delete blobs[t.id]; }
-      delete t.pdf; delete t.pages; delete t.ratio; t.bullets = []; t.url = url;
+      delete t.pdf; delete t.pages; delete t.ratio; t.url = url;
     }
     if (!editing) data.links.unshift(t);
     $('edit').hidden = true;
