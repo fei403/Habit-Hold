@@ -5,6 +5,28 @@
   },
   "links": [
     {
+      "id": "localsend",
+      "type": "link",
+      "title": "LocalSend",
+      "blurb": "Free AirDrop for every device. Send files between phone and computer.",
+      "cat": "Open source",
+      "cta": "Get it free",
+      "art": "repo",
+      "isNew": true,
+      "meta": [
+        "Free",
+        "Open source",
+        "All devices"
+      ],
+      "bullets": [
+        "Works on Windows, Mac, Linux, Android and iPhone",
+        "No account, no login, no internet needed",
+        "Encrypted transfers over your own Wi-Fi",
+        "100% free, no ads, no tracking"
+      ],
+      "url": "https://localsend.org/download"
+    },
+    {
       "id": "opencut",
       "type": "link",
       "title": "OpenCut",
