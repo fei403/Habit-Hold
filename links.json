@@ -5,6 +5,28 @@
   },
   "links": [
     {
+      "id": "opencut",
+      "type": "link",
+      "title": "OpenCut",
+      "blurb": "The free, open source CapCut alternative that runs in your browser.",
+      "cat": "Open source",
+      "cta": "Open it",
+      "art": "repo",
+      "isNew": true,
+      "meta": [
+        "Free",
+        "Open source",
+        "Early beta"
+      ],
+      "bullets": [
+        "No download, no account, no subscription",
+        "Your videos stay on your device",
+        "Timeline, keyframes, masks and 1,000+ fonts",
+        "Auto captions with on-device AI"
+      ],
+      "url": "https://opencut.app"
+    },
+    {
       "id": "the-never-miss-twice-plan",
       "type": "guide",
       "title": "The never miss twice plan",
