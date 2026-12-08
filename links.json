@@ -5,6 +5,24 @@
   },
   "links": [
     {
+      "id": "upscayl",
+      "type": "link",
+      "title": "Upscayl",
+      "blurb": "Free AI photo upscaler. Makes blurry or small photos up to 16× bigger and sharper. Runs on your own computer.",
+      "cat": "Open source",
+      "cta": "Open it",
+      "art": "repo",
+      "isNew": true,
+      "meta": [],
+      "bullets": [
+        "100% free and open source",
+        "Your photos never get uploaded",
+        "Upscale a whole folder at once",
+        "Works on Windows, Mac and Linux"
+      ],
+      "url": "https://upscayl.org/download"
+    },
+    {
       "id": "localsend",
       "type": "link",
       "title": "LocalSend",
