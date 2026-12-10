@@ -5,6 +5,27 @@
   },
   "links": [
     {
+      "id": "wayback-machine",
+      "type": "link",
+      "title": "Wayback Machine",
+      "blurb": "See any website in the past. Save pages forever.",
+      "cat": "Free tool / Website",
+      "cta": "Open it",
+      "art": "link",
+      "isNew": true,
+      "meta": [
+        "Free No sign-up Nonprofit"
+      ],
+      "bullets": [
+        "See how any website looked years ago. Google's saves start in 1998.",
+        "More than 1 trillion web pages saved.",
+        "Save Page Now makes a permanent, dated copy of any page.",
+        "Good for keeping receipts, news stories, or posts that might get deleted.",
+        "Free, run by a nonprofit (the Internet Archive)."
+      ],
+      "url": "https://web.archive.org"
+    },
+    {
       "id": "your-phones-hidden-location-map",
       "type": "guide",
       "title": "Your Phone's Hidden Location Map",
