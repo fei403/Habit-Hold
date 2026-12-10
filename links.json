@@ -5,6 +5,27 @@
   },
   "links": [
     {
+      "id": "your-phones-hidden-location-map",
+      "type": "guide",
+      "title": "Your Phone's Hidden Location Map",
+      "blurb": "Your phone quietly keeps a history of everywhere you go. This free guide shows you how to find it, turn it off and delete it on iPhone and Android, in about 2 m",
+      "cat": "Privacy",
+      "cta": "Get the free guide",
+      "art": "phone",
+      "isNew": true,
+      "meta": [],
+      "bullets": [
+        "Step-by-step: find iPhone's hidden \"Significant Locations\"",
+        "Step-by-step: find and delete Google Maps Timeline on Android",
+        "How to turn it off for good, or set auto-delete",
+        "5 more location checks most people never do",
+        "2-minute checklist you can tick off"
+      ],
+      "pdf": "guides/your-phones-hidden-location-map.pdf",
+      "pages": 4,
+      "ratio": 1.415
+    },
+    {
       "id": "upscayl",
       "type": "link",
       "title": "Upscayl",
