@@ -5,6 +5,27 @@
   },
   "links": [
     {
+      "id": "justdeleteme",
+      "type": "link",
+      "title": "JustDeleteMe",
+      "blurb": "Direct links to delete your accounts from 2,600+ sites and apps, rated by how hard each one is.",
+      "cat": "Privacy",
+      "cta": "Find my apps",
+      "art": "globe",
+      "isNew": true,
+      "meta": [
+        "Free · No sign-up · Privacy"
+      ],
+      "bullets": [
+        "Search any app and click its name to jump straight to its delete-account page",
+        "Color ratings show how hard each one is: easy, medium, hard or impossible",
+        "\"Show info\" notes explain the catch, like data that stays after you delete",
+        "Over 2,600 sites, kept up to date by volunteers on GitHub",
+        "Free, with no account and no sign-up"
+      ],
+      "url": "https://justdeleteme.xyz"
+    },
+    {
       "id": "pdf24-tools",
       "type": "link",
       "title": "PDF24 Tools",
