@@ -5,6 +5,27 @@
   },
   "links": [
     {
+      "id": "have-i-been-pwned",
+      "type": "link",
+      "title": "Have I Been Pwned",
+      "blurb": "Check if your email was leaked in a data breach, free in one second.",
+      "cat": "Check free",
+      "cta": "Privacy",
+      "art": "globe",
+      "isNew": true,
+      "meta": [
+        "Free · No sign-up · Privacy"
+      ],
+      "bullets": [
+        "Checks your email against more than 18 billion leaked accounts.",
+        "Shows which companies leaked your data and when.",
+        "Lists exactly what got out: passwords, phone numbers, home addresses and more.",
+        "Free breach alerts through Notify Me, so you hear about new leaks.",
+        "No account needed to check."
+      ],
+      "url": "https://haveibeenpwned.com"
+    },
+    {
       "id": "wayback-machine",
       "type": "link",
       "title": "Wayback Machine",
