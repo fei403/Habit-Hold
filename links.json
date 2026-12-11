@@ -5,13 +5,33 @@
   },
   "links": [
     {
+      "id": "terms-of-service-didnt-read",
+      "type": "link",
+      "title": "Terms of Service; Didn't Read",
+      "blurb": "See what you really agreed to. Search any app and get a grade, with its terms in plain English.",
+      "cat": "Privacy",
+      "cta": "Check my apps",
+      "art": "link",
+      "isNew": true,
+      "meta": [
+        "Free · Non-profit · Open source · Browser extension"
+      ],
+      "bullets": [
+        "Grades apps on how their terms treat you, with the worst rules shown in red",
+        "Lists the rules in short, plain sentences, like \"Private messages can be read\"",
+        "Shows good points in green, so you can compare apps before you sign up",
+        "Free extension for Firefox, Chrome and Safari, plus iPhone and Android apps"
+      ],
+      "url": "https://tosdr.org"
+    },
+    {
       "id": "ninite",
       "type": "link",
       "title": "Ninite",
       "blurb": "Install all your Windows apps at once, free, with no toolbars and no clicking Next.",
       "cat": "Productivity",
       "cta": "Pick my apps",
-      "art": "globe",
+      "art": "link",
       "isNew": true,
       "meta": [
         "Free · Windows · No junk"
