@@ -5,6 +5,27 @@
   },
   "links": [
     {
+      "id": "pdf24-tools",
+      "type": "link",
+      "title": "PDF24 Tools",
+      "blurb": "Every PDF tool, free, with no limits and no sign-up.",
+      "cat": "Free sites",
+      "cta": "Open free",
+      "art": "globe",
+      "isNew": true,
+      "meta": [
+        "Free · No limits · No sign-up"
+      ],
+      "bullets": [
+        "Merge, compress, convert, sign, edit, OCR and more (30+ tools)",
+        "No daily limits and no watermark",
+        "No account needed",
+        "Free Windows app (PDF24 Creator) for working offline",
+        "Rated 4.9 by over 24,000 people on the site"
+      ],
+      "url": "https://tools.pdf24.org"
+    },
+    {
       "id": "have-i-been-pwned",
       "type": "link",
       "title": "Have I Been Pwned",
