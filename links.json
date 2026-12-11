@@ -5,6 +5,27 @@
   },
   "links": [
     {
+      "id": "cover-your-tracks",
+      "type": "link",
+      "title": "Cover Your Tracks",
+      "blurb": "A free test that shows how trackers see your browser, including your hidden fingerprint.",
+      "cat": "Privacy",
+      "cta": "Test my browser",
+      "art": "globe",
+      "isNew": true,
+      "meta": [
+        "Free · No sign-up · Privacy"
+      ],
+      "bullets": [
+        "One click tests whether your browser blocks tracking ads and invisible trackers",
+        "Shows how unique your browser's fingerprint is (mine was 1 in 160,335)",
+        "Lists the exact details that give you away, like screen size, time zone, fonts and graphics card",
+        "Made by the EFF, a nonprofit that has fought for digital rights since 1990",
+        "Free, with no account and no download"
+      ],
+      "url": "https://coveryourtracks.eff.org"
+    },
+    {
       "id": "justdeleteme",
       "type": "link",
       "title": "JustDeleteMe",
