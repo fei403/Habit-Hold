@@ -5,6 +5,27 @@
   },
   "links": [
     {
+      "id": "ninite",
+      "type": "link",
+      "title": "Ninite",
+      "blurb": "Install all your Windows apps at once, free, with no toolbars and no clicking Next.",
+      "cat": "Productivity",
+      "cta": "Pick my apps",
+      "art": "globe",
+      "isNew": true,
+      "meta": [
+        "Free · Windows · No junk"
+      ],
+      "bullets": [
+        "Tick the apps you want and get one installer that sets up all of them",
+        "Runs in the background, says no to toolbars and extra junk, and never asks you to click Next",
+        "Run the same installer again later to update everything, and it skips apps that are already up to date",
+        "Downloads each app from the publisher's official site and checks digital signatures first",
+        "Free for home use, with no ads"
+      ],
+      "url": "https://ninite.com"
+    },
+    {
       "id": "cover-your-tracks",
       "type": "link",
       "title": "Cover Your Tracks",
