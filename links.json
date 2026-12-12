@@ -5,6 +5,27 @@
   },
   "links": [
     {
+      "id": "alternativeto",
+      "type": "link",
+      "title": "AlternativeTo",
+      "blurb": "Type in any paid app and find the free apps people use instead, ranked by real users.",
+      "cat": "Productivity",
+      "cta": "Find a free app",
+      "art": "link",
+      "isNew": true,
+      "meta": [
+        "Free · No download · 166",
+        "000+ apps · Ranked by users"
+      ],
+      "bullets": [
+        "Search any paid app, like Photoshop, and see what people switch to",
+        "Free filter shows only no-cost options (GIMP is the #1 free Photoshop alternative)",
+        "Ranked by real user likes, from about 2.8 million opinions",
+        "Filter by Windows, Mac, Linux, or apps that run in your browser"
+      ],
+      "url": "https://alternativeto.net"
+    },
+    {
       "id": "terms-of-service-didnt-read",
       "type": "link",
       "title": "Terms of Service; Didn't Read",
